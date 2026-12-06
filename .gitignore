@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.log
+copias_de_seguridad/
+build/
+dist/

@@ -1,0 +1,6 @@
+# Dependencias para la exportación (PDF, Word y Excel). El resto usa solo la biblioteca estándar.
+reportlab>=4.0
+python-docx>=1.1
+openpyxl>=3.1
+# Opcional: solo para regenerar los íconos con herramientas/generar_iconos.py
+# Pillow>=10.0
