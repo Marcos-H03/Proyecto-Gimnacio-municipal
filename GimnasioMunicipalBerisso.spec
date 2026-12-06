@@ -2,7 +2,7 @@
 # Generar el .exe con:  pyinstaller GimnasioMunicipalBerisso.spec
 a = Analysis(
     ['main.py'],
-    datas=[('recursos', 'recursos'), ('inscripciones.db', '.')],
+    datas=[('recursos', 'recursos')],
     hiddenimports=[],
 )
 pyz = PYZ(a.pure)

@@ -17,23 +17,17 @@ from datetime import datetime
 def _ruta_bd_por_defecto():
     """Devuelve la ruta de la base que el programa debe usar.
 
-    Corriendo como .py: «inscripciones.db» al lado de este archivo.
-    Corriendo como .exe (PyInstaller): la base empaquetada se extrae a una
-    carpeta temporal que se BORRA al cerrar el programa, por eso los cambios
-    se perdían. Ahora la base vive al lado del .exe: si no existe, se copia
-    ahí la base empaquetada la primera vez, y desde entonces se usa esa copia.
+    La base «inscripciones.db» vive siempre al lado del programa: junto a este
+    archivo cuando se ejecuta como .py, o junto al .exe cuando se ejecuta el
+    ejecutable generado con PyInstaller (antes quedaba en una carpeta temporal
+    que se borraba al cerrar, y por eso se perdían los cambios).
+    Si no existe, crear_tablas() la crea vacía en el primer arranque.
     """
     if getattr(sys, "frozen", False):
-        carpeta_exe = os.path.dirname(os.path.abspath(sys.executable))
-        destino = os.path.join(carpeta_exe, "inscripciones.db")
-        if not os.path.exists(destino):
-            empaquetada = os.path.join(getattr(sys, "_MEIPASS", carpeta_exe),
-                                       "inscripciones.db")
-            if os.path.exists(empaquetada):
-                shutil.copy2(empaquetada, destino)
-        return destino
-    return os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                        "inscripciones.db")
+        carpeta = os.path.dirname(os.path.abspath(sys.executable))
+    else:
+        carpeta = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(carpeta, "inscripciones.db")
 
 
 ruta_bd = os.environ.get("GM_DB_PATH") or _ruta_bd_por_defecto()

@@ -4,3 +4,4 @@ __pycache__/
 copias_de_seguridad/
 build/
 dist/
+*.db

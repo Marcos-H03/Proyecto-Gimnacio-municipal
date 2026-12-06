@@ -9,7 +9,7 @@ personas e inscripciones del Gimnasio Municipal de Berisso.
    `pip install -r requirements.txt`
 3. Ejecutar: `python main.py`
 
-La base de datos (`inscripciones.db`) viene incluida con los datos existentes. Si falta, se crea sola.
+La base de datos (`inscripciones.db`) **no viene incluida**: en el primer arranque se crea vacía, sin cursos, comisiones ni personas, para que cada institución cargue los suyos.
 Sin las dependencias el sistema funciona igual; solo falla la exportación y avisa qué instalar.
 
 ## Qué incluye
@@ -23,10 +23,11 @@ Sin las dependencias el sistema funciona igual; solo falla la exportación y avi
   (un `.docx` para subir a Drive; no hay conexión con Google ni se piden credenciales).
 - **Listados** con filtro por comisión y estado.
 
-## Reglas de negocio (sin cambios)
-- Natación (sorteo): 2 comisiones de 30; se seleccionan 25 por comisión y 5 quedan en lista de espera.
-- Gimnasia Artística (orden de llegada): 2 comisiones de 50; se seleccionan 30 por comisión.
+## Reglas de negocio
+- Cada curso se crea con su criterio de selección: **sorteo** u **orden de llegada**.
+- Cada comisión define su cupo total y su cupo de selección; el resto queda en lista de espera.
 - Una persona no puede existir sin inscripción ni inscribirse más de una vez.
+- Ejemplo del enunciado original: Natación (sorteo, 2 comisiones de 30, 25 seleccionados) y Gimnasia Artística (orden de llegada, 2 comisiones de 50, 30 seleccionados).
 
 **Estados**: *Seleccionado* (estado 1); *Pendiente* (estado 0 y la selección de su comisión aún no completó
 el cupo); *En espera* (estado 0 y el cupo de selección ya está completo). Se calcula con los datos reales,
@@ -47,12 +48,12 @@ sin cambiar el esquema de la base.
 2. `pyinstaller GimnasioMunicipalBerisso.spec`
 3. El programa queda en `dist/GimnasioMunicipalBerisso.exe`.
 
-La primera vez que se abre, el .exe copia la base `inscripciones.db` a su misma carpeta y desde ahí guarda todos los cambios,
+La primera vez que se abre, el .exe crea una base `inscripciones.db` vacía en su misma carpeta y desde ahí guarda todos los cambios,
 así los datos se conservan al cerrar y volver a abrir el programa.
 
 ## Pruebas
 `python -m unittest discover -s pruebas -v` (usan bases temporales; no tocan `inscripciones.db`).
 
-## Nota sobre los datos
-La base incluye 149 personas ficticias cargadas con `cargar_datos_prueba.py` (dirección «DATO FICTICIO - PRUEBA»).
-Se conservaron por no borrar registros existentes; conviene quitarlas antes de usar el sistema con datos reales.
+## Datos de prueba
+Para probar el sistema con datos ficticios: `python cargar_datos_prueba.py` (carga personas marcadas «DATO FICTICIO - PRUEBA»).
+No usarlo en la base real del gimnasio.
